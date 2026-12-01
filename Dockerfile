@@ -80,6 +80,9 @@ WORKDIR /var/www/html
 COPY --from=dependencies /app .
 COPY --from=frontend /app/public/build ./public/build
 
+# permissões do certificado CA do aiven
+RUN chmod 644 /var/www/html/certs/ca.pem
+
 # Permissões necessárias ao Laravel
 RUN chown -R www-data:www-data storage bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache

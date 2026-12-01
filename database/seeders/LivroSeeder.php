@@ -74,7 +74,7 @@ class LivroSeeder extends Seeder
                 $dados['categoria']
             )->first();
 
-            Livro::updateOrCreate(
+            $livro = Livro::updateOrCreate(
                 ['isbn' => $dados['isbn']],
                 [
                     'categoria_id' => $categoria->id,
@@ -83,10 +83,15 @@ class LivroSeeder extends Seeder
                     'descricao' => $dados['descricao'],
                     'editora' => $dados['editora'],
                     'ano_publicacao' => $dados['ano_publicacao'],
-                    'imagem' => $dados['imagem'],
                     'destaque' => $dados['destaque'],
                 ]
             );
+
+            if (!$livro->imagem) {
+                $livro->update([
+                    'imagem' => $dados['imagem'],
+                ]);
+            }
         }
     }
 }

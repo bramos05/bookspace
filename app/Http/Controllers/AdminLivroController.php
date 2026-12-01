@@ -54,7 +54,7 @@ class AdminLivroController extends Controller
             'ano_publicacao' => 'nullable|integer|min:1000|max:2100',
             'isbn' => 'nullable|string|max:20',
             'destaque' => 'nullable|boolean',
-            'imagem' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'imagem' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
         // Converter o campo destaque para booleano
@@ -111,7 +111,7 @@ class AdminLivroController extends Controller
             'ano_publicacao' => 'nullable|integer|min:1000|max:2100',
             'isbn' => 'nullable|string|max:20',
             'destaque' => 'nullable|boolean',
-            'imagem' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'imagem' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
         // Converter o campo destaque para booleano

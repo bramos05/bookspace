@@ -18,13 +18,14 @@ class LivroController extends Controller
                 }]);
             });
 
-        // Pesquisa por título
+        // Pesquisa por título ou autor
         if ($request->filled('pesquisa')) {
-            $query->where(
-                'titulo',
-                'like',
-                '%' . $request->pesquisa . '%'
-            );
+            $pesquisa = $request->pesquisa;
+
+            $query->where(function ($q) use ($pesquisa) {
+                $q->where('titulo', 'like', '%' . $pesquisa . '%')
+                ->orWhere('autor', 'like', '%' . $pesquisa . '%');
+            });
         }
 
         // Filtrar por categoria

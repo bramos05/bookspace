@@ -80,6 +80,11 @@ WORKDIR /var/www/html
 COPY --from=dependencies /app .
 COPY --from=frontend /app/public/build ./public/build
 
+# Script de arranque do BookSpace
+COPY docker/entrypoint.sh /usr/local/bin/bookspace-entrypoint
+
+RUN chmod +x /usr/local/bin/bookspace-entrypoint
+
 # permissões do certificado CA do aiven
 RUN chmod 644 /var/www/html/certs/ca.pem
 
@@ -96,4 +101,4 @@ RUN sed -i 's/Listen 80/Listen 10000/' /etc/apache2/ports.conf \
 
 EXPOSE 10000
 
-CMD ["apache2-foreground"]
+CMD ["bookspace-entrypoint"]
